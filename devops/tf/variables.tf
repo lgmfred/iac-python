@@ -9,3 +9,11 @@ variable "authorized_key" {
 variable "root_user_pw" {
   sensitive = true
 }
+
+variable "py_app_count" {
+  default = 1
+}
+
+variable "region" {
+  default = "gb-lon"
+}
