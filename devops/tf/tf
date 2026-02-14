@@ -1,0 +1,9 @@
+#!/usr/bin/env sh
+set -eu
+
+# Linode Object Storage rejects Terraform's default streaming checksum mode.
+export AWS_REQUEST_CHECKSUM_CALCULATION=when_required
+export AWS_RESPONSE_CHECKSUM_VALIDATION=when_required
+
+SCRIPT_DIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+exec terraform -chdir="$SCRIPT_DIR" "$@"
